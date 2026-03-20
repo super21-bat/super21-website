@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Super21 超集 - 策略与创意，一次集成</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+    --neon-green: #BFFF00;
+    --neon-green-dark: #9FD900;
+    --light-gray: #F5F5F5;
+    --dark-gray: #1A1A1A;
+    --medium-gray: #666666;
+    --soft-white: #FAFAFA;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--light-gray);
+    color: var(--dark-gray);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Navigation */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(245, 245, 245, 0.9);
+    backdrop-filter: blur(20px);
+    transition: all 0.3s ease;
+}
+
+nav.scrolled {
+    padding: 15px 60px;
+    box-shadow: 0 2px 30px rgba(0,0,0,0.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--dark-gray);
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--neon-green);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--dark-gray);
+    transition: all 0.3s ease;
+}
+
+.logo:hover .logo-icon {
+    transform: scale(1.05) rotate(-3deg);
+    box-shadow: 0 8px 30px rgba(191, 255, 0, 0.4);
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--medium-gray);
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--neon-green);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--dark-gray);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-cta {
+    padding: 12px 28px;
+    background: var(--dark-gray);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-cta:hover {
+    background: var(--neon-green);
+    color: var(--dark-gray);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(191, 255, 0, 0.3);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 60px 80px;
+    background: linear-gradient(180deg, var(--light-gray) 0%, var(--soft-white) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(191, 255, 0, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(191, 255, 0, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: white;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--medium-gray);
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    animation: fadeInUp 0.8s ease forwards;
+    opacity: 0;
+}
+
+.hero-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--neon-green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin-bottom: 30px;
+    animation: fadeInUp 0.8s ease 0.2s forwards;
+    opacity: 0;
+}
+
+.hero h1 .highlight {
+    background: linear-gradient(135deg, var(--neon-green) 0%, #7DD900 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: var(--medium-gray);
+    text-align: center;
+    max-width: 600px;
+    margin-bottom: 50px;
+    animation: fadeInUp 0.8s ease 0.4s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-cta {
+    display: flex;
+    gap: 16px;
+    animation: fadeInUp 0.8s ease 0.6s forwards;
+    opacity: 0;
+}
+
+.btn-primary {
+    padding: 16px 36px;
+    background: var(--neon-green);
+    color: var(--dark-gray);
+    border: none;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(191, 255, 0, 0.4);
+}
+
+.btn-secondary {
+    padding: 16px 36px;
+    background: transparent;
+    color: var(--dark-gray);
+    border: 2px solid var(--dark-gray);
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    background: var(--dark-gray);
+    color: white;
+}
+
+/* Services Section */
+.services {
+    padding: 120px 60px;
+    background: white;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--neon-green);
+    color: var(--dark-gray);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+}
+
+.section-desc {
+    font-size: 18px;
+    color: var(--medium-gray);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: var(--light-gray);
+    border-radius: 24px;
+    padding: 40px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--neon-green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--neon-green);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    font-size: 28px;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.service-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    font-size: 15px;
+    color: var(--medium-gray);
+    line-height: 1.7;
+}
+
+/* Portfolio Section */
+.portfolio {
+    padding: 120px 60px;
+    background: var(--dark-gray);
+    color: white;
+}
+
+.portfolio .section-title {
+    color: white;
+}
+
+.portfolio .section-desc {
+    color: rgba(255,255,255,0.6);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.portfolio-item {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+    group: all;
+}
+
+.portfolio-item.large {
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: auto;
+}
+
+.portfolio-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+}
+
+.portfolio-item:hover .portfolio-bg {
+    transform: scale(1.05);
+}
+
+.portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.8) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    opacity: 1;
+}
+
+.portfolio-overlay h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.portfolio-overlay span {
+    font-size: 13px;
+    color: var(--neon-green);
+    font-weight: 500;
+}
+
+/* Stats Section */
+.stats {
+    padding: 80px 60px;
+    background: var(--neon-green);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.stat-item h3 {
+    font-size: 56px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+}
+
+.stat-item p {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+/* Team Section */
+.team {
+    padding: 120px 60px;
+    background: white;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.team-member {
+    text-align: center;
+}
+
+.team-avatar {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, var(--neon-green) 0%, #7DD900 100%);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--dark-gray);
+    transition: all 0.3s ease;
+}
+
+.team-member:hover .team-avatar {
+    transform: scale(1.05);
+    box-shadow: 0 20px 50px rgba(191, 255, 0, 0.3);
+}
+
+.team-member h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.team-member p {
+    font-size: 14px;
+    color: var(--medium-gray);
+    margin-bottom: 12px;
+}
+
+.team-contact {
+    font-size: 13px;
+    color: var(--neon-green-dark);
+    font-weight: 600;
+}
+
+/* Contact Section */
+.contact {
+    padding: 120px 60px;
+    background: var(--light-gray);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-info h3 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+
+.contact-info p {
+    font-size: 18px;
+    color: var(--medium-gray);
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+.contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--neon-green);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.contact-details h5 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--medium-gray);
+    margin-bottom: 4px;
+}
+
+.contact-details p {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark-gray);
+    margin: 0;
+}
+
+.contact-form {
+    background: white;
+    padding: 50px;
+    border-radius: 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--dark-gray);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid var(--light-gray);
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: var(--light-gray);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--neon-green);
+    background: white;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-submit {
+    width: 100%;
+    padding: 18px;
+    background: var(--dark-gray);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-submit:hover {
+    background: var(--neon-green);
+    color: var(--dark-gray);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(191, 255, 0, 0.3);
+}
+
+/* Footer */
+footer {
+    padding: 60px;
+    background: var(--dark-gray);
+    color: white;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--neon-green);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    color: var(--dark-gray);
+}
+
+.footer-logo span {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.footer-copy {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger animations */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .services-grid,
+    .portfolio-grid,
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 24px;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+    
+    .hero,
+    .services,
+    .portfolio,
+    .team,
+    .contact {
+        padding: 80px 24px;
+    }
+    
+    .services-grid,
+    .portfolio-grid,
+    .team-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .portfolio-item.large {
+        grid-column: span 1;
+        grid-row: span 1;
+        aspect-ratio: 4/3;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* Micro-interactions */
+@media (prefers-reduced-motion: no-preference) {
+    .service-card,
+    .portfolio-item,
+    .team-member,
+    .btn-primary,
+    .nav-cta {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                    background-color 0.3s ease;
+    }
+}
+</style>
+</head>
+<body>
+<!-- Navigation -->
+<nav id="navbar">
+    <a href="#" class="logo">
+        <div class="logo-icon">S21</div>
+        <span class="logo-text">Super21 超集</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#services">服务</a></li>
+        <li><a href="#portfolio">案例</a></li>
+        <li><a href="#team">团队</a></li>
+        <li><a href="#contact">联系</a></li>
+    </ul>
+    <button class="nav-cta">开始项目</button>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-badge">策略与创意，一次集成</div>
+    <h1>
+        <span class="highlight">Super21</span><br/>
+        超集
+    </h1>
+    <p class="hero-subtitle">
+        从策略到创意、从数字内容到空间设计，六大核心能力，一体化交付。
+        没有中间商，直接对话创始人。
+    </p>
+    <div class="hero-cta">
+        <a href="#portfolio" class="btn-primary">探索案例</a>
+        <a href="#contact" class="btn-secondary">联系我们</a>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services" id="services">
+    <div class="section-header">
+        <div class="section-tag">What We Do</div>
+        <h2 class="section-title">六大核心服务</h2>
+        <p class="section-desc">构建品牌全链路竞争优势，从顶层策略到视觉落地，一站式完成。</p>
+    </div>
+    
+    <div class="services-grid">
+        <div class="service-card fade-in stagger-1">
+            <div class="service-icon">🎯</div>
+            <h3>品牌策略 & 视觉设计</h3>
+            <p>品牌定位与价值主张、视觉识别系统(VI)、品牌资产管理、营销物料设计。从商标到资产，完成惊险一跃。</p>
+        </div>
+        
+        <div class="service-card fade-in stagger-2">
+            <div class="service-icon">🐝</div>
+            <h3>IP 开发及运营</h3>
+            <p>品牌IP孵化、IP周边衍生品、IP内容运营、IP空间植入。让品牌拥有最低成本的社交货币。</p>
+        </div>
+        
+        <div class="service-card fade-in stagger-3">
+            <div class="service-icon">🏛️</div>
+            <h3>活动展厅</h3>
+            <p>商业展会全案、品牌发布会策划、数字化展厅、活动氛围营造。用策展思维设计动线，用导演思维控制光影。</p>
+        </div>
+        
+        <div class="service-card fade-in stagger-4">
+            <div class="service-icon">🎬</div>
+            <h3>数字内容创作</h3>
+            <p>商业视频拍摄、动态视觉设计、3D视觉特效、商业摄影。动静合一，攻占用户心智防线。</p>
+        </div>
+        
+        <div class="service-card fade-in stagger-5">
+            <div class="service-icon">🏪</div>
+            <h3>商业盒子 & 空间设计</h3>
+            <p>新零售商业盒子、品牌终端SI系统、公共与政务空间。所有墙壁和动线，都在帮品牌说话。</p>
+        </div>
+        
+        <div class="service-card fade-in stagger-6">
+            <div class="service-icon">🤖</div>
+            <h3>AI 创新及应用</h3>
+            <p>AIGC内容生成、AI降本增效方案、模型训练与微调、AI产品化探索。打破成本与效率的不可能三角。</p>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Section -->
+<section class="portfolio" id="portfolio">
+    <div class="section-header">
+        <div class="section-tag">Selected Works</div>
+        <h2 class="section-title">精选案例</h2>
+        <p class="section-desc">用创意为品牌赋能，用设计创造价值</p>
+    </div>
+    
+    <div class="portfolio-grid">
+        <div class="portfolio-item large" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="portfolio-overlay">
+                <h4>联易融科技集团</h4>
+                <span>品牌全案 · IP孵化 · 上市传播</span>
+            </div>
+        </div>
+        
+        <div class="portfolio-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <div class="portfolio-overlay">
+                <h4>金地草莓社区</h4>
+                <span>品牌VI · IP设计 · 社群运营</span>
+            </div>
+        </div>
+        
+        <div class="portfolio-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <div class="portfolio-overlay">
+                <h4>优客工场</h4>
+                <span>品牌视觉升级 · 全球招商手册</span>
+            </div>
+        </div>
+        
+        <div class="portfolio-item" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+            <div class="portfolio-overlay">
+                <h4>全球INS大会</h4>
+                <span>动态主视觉 · 5届连续服务</span>
+            </div>
+        </div>
+        
+        <div class="portfolio-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+            <div class="portfolio-overlay">
+                <h4>乐山城市营销</h4>
+                <span>全域营销战役 · 4亿+曝光</span>
+            </div>
+        </div>
+        
+        <div class="portfolio-item" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+            <div class="portfolio-overlay">
+                <h4>葫小可</h4>
+                <span>品牌VI · 门店空间SI · IP形象</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <h3>200+</h3>
+            <p>服务客户</p>
+        </div>
+        <div class="stat-item">
+            <h3>500+</h3>
+            <p>完成项目</p>
+        </div>
+        <div class="stat-item">
+            <h3>6年</h3>
+            <p>行业深耕</p>
+        </div>
+        <div class="stat-item">
+            <h3>24h</h3>
+            <p>在线响应</p>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team" id="team">
+    <div class="section-header">
+        <div class="section-tag">Our Team</div>
+        <h2 class="section-title">创始人</h2>
+        <p class="section-desc">没有复杂的层级汇报，从策略到落地，全程亲自操盘。</p>
+    </div>
+    
+    <div class="team-grid">
+        <div class="team-member">
+            <div class="team-avatar">苏</div>
+            <h4>苏强</h4>
+            <p>联合创始人</p>
+            <div class="team-contact">+86 136 0309 3089</div>
+        </div>
+        
+        <div class="team-member">
+            <div class="team-avatar">胡</div>
+            <h4>胡盼</h4>
+            <p>联合创始人</p>
+            <div class="team-contact">+86 185 8908 2821</div>
+        </div>
+        
+        <div class="team-member">
+            <div class="team-avatar" style="background: var(--dark-gray); color: var(--neon-green);">S21</div>
+            <h4>Super21</h4>
+            <p>精悍核心团队</p>
+            <div class="team-contact">hupankq@126.com</div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <div class="contact-content">
+        <div class="contact-info">
+            <div class="section-tag">Contact Us</div>
+            <h3>开始你的创意之旅</h3>
+            <p>无论你有任何创意需求，我们都在这里为你服务。创始人全程贯通，确保策略意图100%无损兑现。</p>
+            
+            <div class="contact-methods">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-details">
+                        <h5>邮箱</h5>
+                        <p>hupankq@126.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-details">
+                        <h5>电话</h5>
+                        <p>+86 136 0309 3089</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h5>地址</h5>
+                        <p>中国 · 深圳</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-form">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label>你的名字</label>
+                    <input type="text" placeholder="请输入姓名" required>
+                </div>
+                <div class="form-group">
+                    <label>邮箱地址</label>
+                    <input type="email" placeholder="请输入邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label>项目类型</label>
+                    <input type="text" placeholder="品牌设计 / 视频制作 / 空间设计 等">
+                </div>
+                <div class="form-group">
+                    <label>项目描述</label>
+                    <textarea placeholder="请简要描述你的项目需求..."></textarea>
+                </div>
+                <button type="submit" class="form-submit">发送需求</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo">
+            <div class="footer-logo-icon">S21</div>
+            <span>Super21 超集</span>
+        </div>
+        <p class="footer-copy">© 2024 Super21. All rights reserved. 策略与创意，一次集成。</p>
+    </div>
+</footer>
+
+<script>
+// Smooth scroll for navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+
+// Intersection Observer for fade-in animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach(el => {
+    observer.observe(el);
+});
+
+// Form submission
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('感谢你的留言！我们会尽快与你联系。');
+    this.reset();
+});
+
+// Counter animation for stats
+const statItems = document.querySelectorAll('.stat-item h3');
+const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.transform = 'translateY(0)';
+            entry.target.style.opacity = '1';
+        }
+    });
+}, { threshold: 0.5 });
+
+statItems.forEach(stat => {
+    stat.style.transform = 'translateY(20px)';
+    stat.style.opacity = '0';
+    stat.style.transition = 'all 0.6s ease';
+    statsObserver.observe(stat);
+});
+</script>
+</body>
+</html>
